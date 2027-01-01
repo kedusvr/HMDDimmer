@@ -1,44 +1,49 @@
 # HMDDimmer
 
-A Beat Saber PC mod that darkens the headset view, for when your HMD is still too bright at its lowest brightness setting.
+Beat Saber（PC版）で、HMDの表示を暗くするmodです。HMD側の明るさを最低にしても眩しい場合に使います。
 
-> **Status:** experimental (0.1.1).
+> 現在は実験段階です（0.1.1）。
 
-## Features
+## 機能
 
-- Adjust brightness from 10% to 100% in game
-- Toggle on/off without restarting
-- Applies to the headset's main camera, in menus and during gameplay
-- Settings are saved between sessions
+- ゲーム内で明るさを10〜100%に調整できます
+- 再起動せずにオン・オフを切り替えられます
+- メニュー画面とプレイ中の両方に適用されます
+- 設定は保存されます
 
-## Requirements
+## 必要なもの
 
-- Beat Saber 1.40.8 (PC)
-- BSIPA 4.3.0 or later
-- BeatSaberMarkupLanguage (BSML) 1.12.0 or later
+- Beat Saber 1.40.8（PC版）
+- BSIPA 4.3.0以降
+- BeatSaberMarkupLanguage（BSML）1.12.0以降
 
-## Build and install
+## ビルドとインストール
 
-You need the [.NET SDK](https://dotnet.microsoft.com/download) and a Beat Saber install with the mods above.
+[.NET SDK](https://dotnet.microsoft.com/download) と、上記のmodを導入済みのBeat Saberが必要です。
 
-1. Close Beat Saber.
-2. Run this in the project folder, using your own game path:
+1. Beat Saberを終了します。
+2. プロジェクトのフォルダで次のコマンドを実行します。パスは自分の環境に合わせてください。
 
 ```
 dotnet build -c Release -p:BeatSaberDir="C:\Program Files (x86)\Steam\steamapps\common\Beat Saber"
 ```
 
-The build copies `HMDDimmer.dll` into the game's `Plugins` folder.
+ビルドに成功すると、`HMDDimmer.dll` がゲームの `Plugins` フォルダにコピーされます。
 
-## Usage
+## 使い方
 
-On the solo song selection screen, open the **MODS** tab on the left panel and choose **HMD Brightness**.
+ソロの曲選択画面で、左側パネルの **MODS** タブから **HMD Brightness** を開きます。
 
-## How it works
+| 項目 | 内容 |
+| --- | --- |
+| Enabled | 機能のオン・オフ |
+| HMD Brightness (%) | 明るさ。小さいほど暗くなります |
 
-A `CommandBuffer` on the main camera draws a cube around your head after rendering, multiplying the image by the brightness value.
+## 仕組み
 
-## Notes
+メインカメラの描画の最後に頭を囲む立方体を描き、映像に明るさの値を掛け合わせています。
 
-- The game's default desktop mirror copies the headset image, so it gets darker too.
-- Separate cameras such as Camera2 should not be affected.
+## 注意
+
+- ゲーム標準のデスクトップミラーはHMDの映像をコピーしているため、一緒に暗くなります。
+- Camera2などの別カメラの映像は、暗くならない想定です。
