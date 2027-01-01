@@ -1,0 +1,4 @@
+<vertical xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" spacing="1">
+  <toggle-setting text="Enabled" value="enabled" apply-on-change="true" />
+  <slider-setting text="HMD Brightness (%)" value="brightness" min="10" max="100" increment="5" integer-only="true" apply-on-change="true" />
+</vertical>

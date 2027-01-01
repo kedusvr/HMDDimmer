@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>HMDDimmer</AssemblyName>
+    <RootNamespace>HMDDimmer</RootNamespace>
+    <LangVersion>9</LangVersion>
+    <!-- 自分の環境に合わせて変更 -->
+    <BeatSaberDir Condition="'$(BeatSaberDir)'==''">C:\Program Files (x86)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
+    <Managed>$(BeatSaberDir)\Beat Saber_Data\Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="manifest.json;Settings.bsml" />
+    <Reference Include="IPA.Loader" HintPath="$(Managed)\IPA.Loader.dll" Private="false" />
+    <Reference Include="BSML" HintPath="$(BeatSaberDir)\Plugins\BSML.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BeatSaberDir)\Plugins" />
+  </Target>
+</Project>
