@@ -17,18 +17,12 @@ Beat Saber（PC版）で、HMDの表示を暗くするmodです。HMD側の明�
 - BSIPA 4.3.0以降
 - BeatSaberMarkupLanguage（BSML）1.12.0以降
 
-## ビルドとインストール
+## インストール
 
-[.NET SDK](https://dotnet.microsoft.com/download) と、上記のmodを導入済みのBeat Saberが必要です。
-
-1. Beat Saberを終了します。
-2. プロジェクトのフォルダで次のコマンドを実行します。パスは自分の環境に合わせてください。
-
-```
-dotnet build -c Release -p:BeatSaberDir="C:\Program Files (x86)\Steam\steamapps\common\Beat Saber"
-```
-
-ビルドに成功すると、`HMDDimmer.dll` がゲームの `Plugins` フォルダにコピーされます。
+1. [Releases](../../releases) から `HMDDimmer.dll` をダウンロードします。
+2. Beat Saberを終了します。
+3. `HMDDimmer.dll` を、Beat Saberのフォルダ内の `Plugins` フォルダに入れます。
+4. Beat Saberを起動します。
 
 ## 使い方
 
@@ -47,3 +41,13 @@ dotnet build -c Release -p:BeatSaberDir="C:\Program Files (x86)\Steam\steamapps\
 
 - ゲーム標準のデスクトップミラーはHMDの映像をコピーしているため、一緒に暗くなります。
 - Camera2などの別カメラの映像は、暗くならない想定です。
+
+## ソースからビルドする場合
+
+[.NET SDK](https://dotnet.microsoft.com/download) と、上記のmodを導入済みのBeat Saberが必要です。Beat Saberを終了し、プロジェクトのフォルダで次のコマンドを実行します。パスは自分の環境に合わせてください。
+
+```
+dotnet build -c Release -p:BeatSaberDir="C:\Program Files (x86)\Steam\steamapps\common\Beat Saber"
+```
+
+ビルドに成功すると、`HMDDimmer.dll` が `Plugins` フォルダにコピーされます。
